@@ -2417,3 +2417,103 @@ button:disabled {
     height: 36px;
   }
 }
+
+/* =================================
+   LUMINIA - PINK ROLE SELECTION
+================================= */
+
+.role-selection-container {
+  width: min(1200px, 96%);
+  max-width: 1200px;
+}
+
+.account-role-selection {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 22px;
+  width: 100%;
+  margin: 35px auto;
+  align-items: stretch;
+}
+
+.account-role-card {
+  width: 100%;
+  min-height: 340px;
+  padding: 30px 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+
+  background: linear-gradient(
+    145deg,
+    #f9dce6,
+    #fff0f5
+  ) !important;
+
+  border: 1px solid #e9a5b8;
+  border-radius: 22px;
+  color: #350d20;
+
+  box-shadow: 0 8px 24px rgba(53, 13, 32, 0.07);
+  transition: all 0.3s ease;
+}
+
+.account-role-card:hover {
+  transform: translateY(-8px);
+  background: linear-gradient(
+    145deg,
+    #f3c4d4,
+    #fdeaf1
+  ) !important;
+
+  border-color: #c65e83;
+  box-shadow: 0 16px 32px rgba(198, 94, 131, 0.18);
+}
+
+.account-role-icon {
+  color: #c65e83;
+  font-size: 38px;
+  margin-bottom: 18px;
+}
+
+.account-role-card h2 {
+  color: #350d20;
+  font-size: 23px;
+  margin-bottom: 14px;
+}
+
+.account-role-card p {
+  color: #725b65;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.account-role-action {
+  margin-top: auto;
+  padding-top: 20px;
+  color: #a63e68;
+  font-weight: 700;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .account-role-selection {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .account-role-selection {
+    grid-template-columns: 1fr !important;
+  }
+
+  .account-role-card {
+    min-height: 280px;
+  }
+
+  .role-selection-container {
+    width: 100%;
+  }
+}
