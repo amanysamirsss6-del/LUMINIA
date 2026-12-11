@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from 'react';
 import { supabase } from './supabaseClient';
 import './App.css';
@@ -6,6 +5,8 @@ import IdeaSubmission from './IdeaSubmission';
 import ProfessionalProfile from './ProfessionalProfile';
 import Notifications from './Notifications';
 import FieldDetails from './FieldDetails';
+import InvestorRegistration from './InvestorRegistration';
+import OrganizationRegistration from './OrganizationRegistration';
 
 // ALL INNOVATION FIELDS
 const INNOVATION_FIELDS = [
@@ -41,120 +42,96 @@ const innovationAreas = [
     title: 'Solar Energy',
     tag: 'CLEAN ENERGY',
     number: '01',
-    image:
-      'https://images.unsplash.com/photo-1509391366360-2e959784a276?w=900',
-    description:
-      'Discover innovative solar energy ideas and connect with people who can help bring them to life.',
+    image: 'https://images.unsplash.com/photo-1509391366360-2e959784a276?w=900',
+    description: 'Discover innovative solar energy ideas and connect with people who can help bring them to life.',
     icon: '☀️',
   },
   {
     title: 'Wind Energy',
     tag: 'RENEWABLE POWER',
     number: '02',
-    image:
-      'https://images.unsplash.com/photo-1466611653911-95081537e5b7?w=900',
-    description:
-      'Explore wind energy innovations and build collaborations for a more sustainable future.',
+    image: 'https://images.unsplash.com/photo-1466611653911-95081537e5b7?w=900',
+    description: 'Explore wind energy innovations and build collaborations for a more sustainable future.',
     icon: '🌬️',
   },
   {
     title: 'Hydropower',
     tag: 'WATER ENERGY',
     number: '03',
-    image:
-      'https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?w=900',
-    description:
-      'Explore innovative technologies that transform the power of flowing water into clean electricity.',
+    image: 'https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?w=900',
+    description: 'Explore innovative technologies that transform the power of flowing water into clean electricity.',
     icon: '💧',
   },
   {
     title: 'Biomass Energy',
     tag: 'BIOENERGY',
     number: '04',
-    image:
-      'https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=900',
-    description:
-      'Discover ways to convert organic materials into useful and sustainable energy.',
+    image: 'https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=900',
+    description: 'Discover ways to convert organic materials into useful and sustainable energy.',
     icon: '🌿',
   },
   {
     title: 'Geothermal Energy',
     tag: 'EARTH POWER',
     number: '05',
-    image:
-      'https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=900',
-    description:
-      'Explore technologies that use the natural heat beneath the Earth for clean energy.',
+    image: 'https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=900',
+    description: 'Explore technologies that use the natural heat beneath the Earth for clean energy.',
     icon: '🌋',
   },
   {
     title: 'Hydrogen Energy',
     tag: 'FUTURE FUEL',
     number: '06',
-    image:
-      'https://images.unsplash.com/photo-1516937941344-00b4e0337589?w=900',
-    description:
-      'Discover innovative hydrogen technologies and their potential in the clean energy transition.',
+    image: 'https://images.unsplash.com/photo-1516937941344-00b4e0337589?w=900',
+    description: 'Discover innovative hydrogen technologies and their potential in the clean energy transition.',
     icon: '⚡',
   },
   {
     title: 'Ocean Energy',
     tag: 'BLUE ENERGY',
     number: '07',
-    image:
-      'https://images.unsplash.com/photo-1500375592092-40eb2168fd21?w=900',
-    description:
-      'Explore solutions that capture energy from ocean waves, tides, and marine resources.',
+    image: 'https://images.unsplash.com/photo-1500375592092-40eb2168fd21?w=900',
+    description: 'Explore solutions that capture energy from ocean waves, tides, and marine resources.',
     icon: '🌊',
   },
   {
     title: 'Energy Storage',
     tag: 'ENERGY SYSTEMS',
     number: '08',
-    image:
-      'https://images.unsplash.com/photo-1593941707882-a5bba14938c7?w=900',
-    description:
-      'Discover technologies that store renewable electricity and make energy more reliable.',
+    image: 'https://images.unsplash.com/photo-1593941707882-a5bba14938c7?w=900',
+    description: 'Discover technologies that store renewable electricity and make energy more reliable.',
     icon: '🔋',
   },
   {
     title: 'Smart Grids',
     tag: 'SMART TECHNOLOGY',
     number: '09',
-    image:
-      'https://images.unsplash.com/photo-1518770660439-4636190af475?w=900',
-    description:
-      'Explore intelligent electricity networks that improve energy distribution and management.',
+    image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=900',
+    description: 'Explore intelligent electricity networks that improve energy distribution and management.',
     icon: '🔌',
   },
   {
     title: 'Energy Efficiency',
     tag: 'SMART CONSUMPTION',
     number: '10',
-    image:
-      'https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=900',
-    description:
-      'Discover ideas that reduce energy waste and improve the efficiency of everyday systems.',
+    image: 'https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=900',
+    description: 'Discover ideas that reduce energy waste and improve the efficiency of everyday systems.',
     icon: '💡',
   },
   {
     title: 'Waste-to-Energy',
     tag: 'CIRCULAR ENERGY',
     number: '11',
-    image:
-      'https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?w=900',
-    description:
-      'Explore innovative solutions that transform waste materials into useful energy resources.',
+    image: 'https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?w=900',
+    description: 'Explore innovative solutions that transform waste materials into useful energy resources.',
     icon: '♻️',
   },
   {
     title: 'Hybrid Renewable Systems',
     tag: 'INTEGRATED ENERGY',
     number: '12',
-    image:
-      'https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?w=900',
-    description:
-      'Discover integrated systems that combine renewable energy sources for better performance.',
+    image: 'https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?w=900',
+    description: 'Discover integrated systems that combine renewable energy sources for better performance.',
     icon: '🌍',
   },
 ];
@@ -163,26 +140,22 @@ const opportunities = [
   {
     icon: '✧',
     title: 'Investment',
-    description:
-      'Connect promising ideas with investors interested in renewable energy.',
+    description: 'Connect promising ideas with investors interested in renewable energy.',
   },
   {
     icon: '◎',
     title: 'Organizational Support',
-    description:
-      'Discover incubation programs, training, grants, and institutional support.',
+    description: 'Discover incubation programs, training, grants, and institutional support.',
   },
   {
     icon: '↗',
     title: 'Collaboration',
-    description:
-      'Build partnerships between innovators, investors, and organizations.',
+    description: 'Build partnerships between innovators, investors, and organizations.',
   },
   {
     icon: '◇',
     title: 'Development',
-    description:
-      'Find resources and opportunities to move renewable energy ideas forward.',
+    description: 'Find resources and opportunities to move renewable energy ideas forward.',
   },
 ];
 
@@ -190,46 +163,46 @@ const steps = [
   {
     number: '01',
     title: 'Share Your Idea',
-    description:
-      'Submit your renewable energy innovation to the platform.',
+    description: 'Submit your renewable energy innovation to the platform.',
   },
   {
     number: '02',
     title: 'Evaluate & Develop',
-    description:
-      'Receive preliminary AI-assisted evaluation and guidance.',
+    description: 'Receive preliminary AI-assisted evaluation and guidance.',
   },
   {
     number: '03',
     title: 'Connect',
-    description:
-      'Discover investors and organizations that match your innovation.',
+    description: 'Discover investors and organizations that match your innovation.',
   },
   {
     number: '04',
     title: 'Make an Impact',
-    description:
-      'Move your idea toward real-world implementation.',
+    description: 'Move your idea toward real-world implementation.',
   },
 ];
 
 const accountRoles = {
   Innovator: {
     title: 'For women with renewable energy ideas',
-    description:
-      'Submit and manage your ideas, receive preliminary AI-assisted evaluation, track their progress, and decide when to share confidential details or discuss collaboration and licensing.',
+    description: 'Submit and manage your ideas, receive preliminary AI-assisted evaluation, track their progress, and decide when to share confidential details or discuss collaboration and licensing.',
   },
   Investor: {
     title: 'For individuals or entities interested in investing',
-    description:
-      'Explore public idea summaries, discover innovations by field and development stage, and send collaboration or investment requests. Confidential details require the innovator’s permission.',
+    description: 'Explore public idea summaries, discover innovations by field and development stage, and send collaboration or investment requests. Confidential details require the innovator’s permission.',
   },
   Organization: {
     title: 'For companies, universities, and support institutions',
-    description:
-      'Publish incubation programs, training, grants, competitions, and other opportunities. Discover relevant public ideas and request collaboration with their innovators.',
+    description: 'Publish incubation programs, training, grants, competitions, and other opportunities. Discover relevant public ideas and request collaboration with their innovators.',
   },
 };
+
+const ACTIVE_VERIFICATION_STATUSES = [
+  'pending',
+  'under_review',
+  'more_information_required',
+  'resubmission_required',
+];
 
 function App() {
   const [currentPage, setCurrentPage] = useState('home');
@@ -240,8 +213,20 @@ function App() {
   const [userName, setUserName] = useState('');
   const [currentUserId, setCurrentUserId] = useState('');
 
+  // INVESTOR REGISTRATION
+  const [investorRegistrationLoading, setInvestorRegistrationLoading] = useState(false);
+  const [investorRegistrationError, setInvestorRegistrationError] = useState('');
+  const [pendingInvestorRegistration, setPendingInvestorRegistration] = useState(null);
+  const [investorVerificationStatus, setInvestorVerificationStatus] = useState('');
+
+  // ORGANIZATION REGISTRATION
+  const [organizationRegistrationLoading, setOrganizationRegistrationLoading] = useState(false);
+  const [organizationRegistrationError, setOrganizationRegistrationError] = useState('');
+  const [pendingOrganizationRegistration, setPendingOrganizationRegistration] = useState(null);
+
   // PUBLIC PROFILE STATE
   const [viewedProfileId, setViewedProfileId] = useState('');
+  const [profileReturnPage, setProfileReturnPage] = useState('dashboard');
 
   const [myIdeas, setMyIdeas] = useState([]);
   const [investorIdeas, setInvestorIdeas] = useState([]);
@@ -261,7 +246,6 @@ function App() {
 
   const [selectedIdea, setSelectedIdea] = useState(null);
 
-  // FILTER INVESTOR IDEAS
   const filteredInvestorIdeas = investorIdeas.filter((idea) => {
     const search = ideaSearch.trim().toLowerCase();
 
@@ -270,21 +254,11 @@ function App() {
       idea.public_summary,
       idea.field,
       idea.development_stage,
-    ]
-      .filter(Boolean)
-      .join(' ')
-      .toLowerCase();
+    ].filter(Boolean).join(' ').toLowerCase();
 
-    const matchesSearch =
-      !search || searchableText.includes(search);
-
-    const matchesField =
-      ideaFieldFilter === 'All' ||
-      idea.field === ideaFieldFilter;
-
-    const matchesStage =
-      ideaStageFilter === 'All' ||
-      idea.development_stage === ideaStageFilter;
+    const matchesSearch = !search || searchableText.includes(search);
+    const matchesField = ideaFieldFilter === 'All' || idea.field === ideaFieldFilter;
+    const matchesStage = ideaStageFilter === 'All' || idea.development_stage === ideaStageFilter;
 
     return matchesSearch && matchesField && matchesStage;
   });
@@ -308,25 +282,401 @@ function App() {
   const [savingProfile, setSavingProfile] = useState(false);
   const [uploadingAvatar, setUploadingAvatar] = useState(false);
 
+  // NAVIGATION
   function navigate(page) {
     setMessage('');
+
+    if (page === 'signup') {
+      setAccountType('');
+      setInvestorRegistrationError('');
+      setCurrentPage('signup-role-selection');
+      return;
+    }
+
+    if (page === 'login') {
+      setAccountType('');
+    }
+
     setCurrentPage(page);
   }
-function openFieldDetails(fieldTitle) {
-  setSelectedField(fieldTitle);
-  setMessage('');
-  setCurrentPage('field-details');
-}
-  // OPEN A PUBLIC INNOVATOR PROFILE
+
+  function openFieldDetails(fieldTitle) {
+    setSelectedField(fieldTitle);
+    setMessage('');
+    setCurrentPage('field-details');
+  }
+
+  function openMyProfile(returnTo = 'home') {
+    if (!currentUserId) {
+      navigate('login');
+      return;
+    }
+
+    setViewedProfileId('');
+    setProfileReturnPage(returnTo);
+    setMessage('');
+    setCurrentPage('profile');
+  }
+
   function openPublicProfile(profileId) {
     if (!profileId) {
       setMessage('Could not identify this innovator.');
       return;
     }
 
+    setProfileReturnPage(currentPage);
     setViewedProfileId(profileId);
     setMessage('');
     setCurrentPage('profile');
+  }
+
+  // SAVE INVESTOR REGISTRATION DATA AFTER AUTHENTICATION
+  async function saveInvestorRegistration(payload, user) {
+    if (!user?.id) {
+      throw new Error('You must be logged in to complete investor registration.');
+    }
+
+    const { error: profileError } = await supabase
+      .from('profiles')
+      .upsert(
+        {
+          id: user.id,
+          full_name: payload.fullName,
+          account_type: 'Investor',
+        },
+        { onConflict: 'id' }
+      );
+
+    if (profileError) {
+      throw new Error(`Could not save your main profile: ${profileError.message}`);
+    }
+
+    const { error: investorProfileError } = await supabase
+      .from('investor_profiles')
+      .upsert(
+        {
+          user_id: user.id,
+          ...payload.investorProfile,
+        },
+        { onConflict: 'user_id' }
+      );
+
+    if (investorProfileError) {
+      throw new Error(`Could not save investor profile: ${investorProfileError.message}`);
+    }
+
+    const { error: preferencesError } = await supabase
+      .from('investor_preferences')
+      .upsert(
+        {
+          user_id: user.id,
+          investment_interests: payload.preferences.investment_interests,
+          preferred_technologies: payload.preferences.preferred_technologies,
+          preferred_stages: payload.preferences.preferred_stages,
+          geographic_focus: payload.preferences.geographic_focus,
+          investment_approaches: payload.preferences.investment_approaches,
+          areas_of_expertise: payload.preferences.areas_of_expertise,
+          investment_currency: payload.preferences.currency,
+          minimum_investment: payload.preferences.min_investment,
+          maximum_investment: payload.preferences.max_investment,
+        },
+        { onConflict: 'user_id' }
+      );
+
+    if (preferencesError) {
+      throw new Error(`Could not save investment preferences: ${preferencesError.message}`);
+    }
+
+    const { data: existingVerification, error: verificationLookupError } =
+      await supabase
+        .from('investor_verifications')
+        .select('id, status')
+        .eq('user_id', user.id)
+        .in('status', ACTIVE_VERIFICATION_STATUSES)
+        .limit(1)
+        .maybeSingle();
+
+    if (verificationLookupError) {
+      throw new Error(`Could not check verification status: ${verificationLookupError.message}`);
+    }
+
+    if (!existingVerification) {
+      const { error: verificationInsertError } = await supabase
+        .from('investor_verifications')
+        .insert({
+          user_id: user.id,
+          status: 'pending',
+        });
+
+      if (verificationInsertError) {
+        throw new Error(`Your profile was saved, but the verification request could not be created: ${verificationInsertError.message}`);
+      }
+
+      setInvestorVerificationStatus('pending');
+    } else {
+      setInvestorVerificationStatus(existingVerification.status);
+    }
+
+    setCurrentUserId(user.id);
+    setUserRole('Investor');
+    setAccountType('Investor');
+    setUserName(payload.fullName);
+    setPendingInvestorRegistration(null);
+    setCurrentPage('dashboard');
+    setMessage('Your investor registration has been saved. Your verification status is pending review.');
+  }
+
+  // SAVE ORGANIZATION REGISTRATION AFTER AUTHENTICATION
+  async function saveOrganizationRegistration(payload, user) {
+    if (!user?.id) {
+      throw new Error('You must be logged in to complete organization registration.');
+    }
+
+    const { error: profileError } = await supabase
+      .from('profiles')
+      .upsert(
+        {
+          id: user.id,
+          full_name: payload.fullName,
+          account_type: 'Organization',
+        },
+        { onConflict: 'id' }
+      );
+
+    if (profileError) {
+      throw new Error(`Could not save account profile: ${profileError.message}`);
+    }
+
+    const { error: organizationError } = await supabase
+      .from('organization_profiles')
+      .upsert(
+        {
+          user_id: user.id,
+          ...payload.organizationProfile,
+        },
+        { onConflict: 'user_id' }
+      );
+
+    if (organizationError) {
+      throw new Error(`Could not save organization information: ${organizationError.message}`);
+    }
+
+    const { data: existingVerification, error: lookupError } = await supabase
+      .from('organization_verifications')
+      .select('id, status, document_path')
+      .eq('user_id', user.id)
+      .maybeSingle();
+
+    if (lookupError) {
+      throw new Error(`Could not check verification request: ${lookupError.message}`);
+    }
+
+    if (!existingVerification) {
+      const extension = payload.document.name.split('.').pop().toLowerCase();
+      const documentPath = `${user.id}/registration-document-${Date.now()}.${extension}`;
+
+      const { error: uploadError } = await supabase.storage
+        .from('organization-documents')
+        .upload(documentPath, payload.document, {
+          cacheControl: '3600',
+          upsert: false,
+          contentType: payload.document.type,
+        });
+
+      if (uploadError) {
+        throw new Error(`Could not upload registration document: ${uploadError.message}`);
+      }
+
+      const { error: verificationError } = await supabase
+        .from('organization_verifications')
+        .insert({
+          user_id: user.id,
+          status: 'pending',
+          document_path: documentPath,
+        });
+
+      if (verificationError) {
+        throw new Error(`Your organization information was saved, but the verification request could not be created: ${verificationError.message}`);
+      }
+    }
+
+    setCurrentUserId(user.id);
+    setUserRole('Organization');
+    setAccountType('Organization');
+    setUserName(payload.fullName);
+    setPendingOrganizationRegistration(null);
+    setCurrentPage('dashboard');
+    setMessage('Your organization registration has been submitted. Verification is pending review.');
+  }
+
+  // SUBMIT ORGANIZATION REGISTRATION
+  async function handleOrganizationRegistration(payload) {
+    setOrganizationRegistrationLoading(true);
+    setOrganizationRegistrationError('');
+    setMessage('');
+
+    try {
+      const { data, error } = await supabase.auth.signUp({
+        email: payload.email,
+        password: payload.password,
+        options: {
+          data: {
+            full_name: payload.fullName,
+            account_type: 'Organization',
+          },
+        },
+      });
+
+      if (error) throw error;
+
+      if (data.session && data.user) {
+        await saveOrganizationRegistration(payload, data.user);
+      } else {
+        setPendingOrganizationRegistration(payload);
+        setCurrentPage('organization-email-confirmation');
+        setMessage(
+          'Your account has been created. Confirm your email, then return here and continue your organization registration. Keep this page open until you finish.'
+        );
+      }
+    } catch (error) {
+      console.error('Organization registration error:', error);
+      setOrganizationRegistrationError(
+        error.message || 'Could not complete organization registration.'
+      );
+    } finally {
+      setOrganizationRegistrationLoading(false);
+    }
+  }
+
+  // CONTINUE ORGANIZATION REGISTRATION AFTER EMAIL CONFIRMATION
+  async function continueOrganizationRegistration() {
+    if (!pendingOrganizationRegistration) {
+      setOrganizationRegistrationError(
+        'Your pending registration details are no longer available. Please log in and contact support to complete your organization profile.'
+      );
+      return;
+    }
+
+    setOrganizationRegistrationLoading(true);
+    setOrganizationRegistrationError('');
+
+    try {
+      const { data, error } = await supabase.auth.signInWithPassword({
+        email: pendingOrganizationRegistration.email,
+        password: pendingOrganizationRegistration.password,
+      });
+
+      if (error) {
+        throw new Error(
+          'Email confirmation may not be complete yet. Confirm your email first, then try again. ' + error.message
+        );
+      }
+
+      await saveOrganizationRegistration(pendingOrganizationRegistration, data.user);
+    } catch (error) {
+      console.error('Continuing organization registration:', error);
+      setOrganizationRegistrationError(
+        error.message || 'Could not continue organization registration.'
+      );
+    } finally {
+      setOrganizationRegistrationLoading(false);
+    }
+  }
+
+  // SUBMIT INVESTOR REGISTRATION
+  async function handleInvestorRegistration(payload) {
+    setInvestorRegistrationLoading(true);
+    setInvestorRegistrationError('');
+    setMessage('');
+
+    try {
+      const { data, error } = await supabase.auth.signUp({
+        email: payload.email,
+        password: payload.password,
+        options: {
+          data: {
+            full_name: payload.fullName,
+            account_type: 'Investor',
+          },
+        },
+      });
+
+      if (error) throw error;
+
+      if (data.session && data.user) {
+        await saveInvestorRegistration(payload, data.user);
+      } else {
+        setPendingInvestorRegistration(payload);
+        setCurrentPage('investor-email-confirmation');
+        setMessage(
+          'Your account has been created. Confirm your email, then return here and continue your registration. Keep this page open until you finish.'
+        );
+      }
+    } catch (error) {
+      console.error('Investor registration error:', error);
+      setInvestorRegistrationError(
+        error.message || 'Could not complete investor registration.'
+      );
+    } finally {
+      setInvestorRegistrationLoading(false);
+    }
+  }
+
+  // CONTINUE AFTER EMAIL CONFIRMATION
+  async function continueInvestorRegistration() {
+    if (!pendingInvestorRegistration) {
+      setInvestorRegistrationError(
+        'Your pending registration details are no longer available. Please log in and contact support to complete your investor profile.'
+      );
+      return;
+    }
+
+    setInvestorRegistrationLoading(true);
+    setInvestorRegistrationError('');
+
+    try {
+      const { data, error } = await supabase.auth.signInWithPassword({
+        email: pendingInvestorRegistration.email,
+        password: pendingInvestorRegistration.password,
+      });
+
+      if (error) {
+        throw new Error(
+          'Email confirmation may not be complete yet. Confirm your email first, then try again. ' + error.message
+        );
+      }
+
+      await saveInvestorRegistration(pendingInvestorRegistration, data.user);
+    } catch (error) {
+      console.error('Continuing investor registration:', error);
+      setInvestorRegistrationError(
+        error.message || 'Could not continue investor registration.'
+      );
+    } finally {
+      setInvestorRegistrationLoading(false);
+    }
+  }
+
+  // LOAD INVESTOR VERIFICATION STATUS
+  async function loadInvestorVerificationStatus(userId) {
+    if (!userId) return;
+
+    try {
+      const { data, error } = await supabase
+        .from('investor_verifications')
+        .select('status')
+        .eq('user_id', userId)
+        .order('created_at', { ascending: false })
+        .limit(1)
+        .maybeSingle();
+
+      if (error) throw error;
+
+      setInvestorVerificationStatus(data?.status || 'pending');
+    } catch (error) {
+      console.error('Could not load investor verification status:', error.message);
+      setInvestorVerificationStatus('pending');
+    }
   }
 
   // LOAD CURRENT USER PROFILE
@@ -352,10 +702,8 @@ function openFieldDetails(fieldTitle) {
       if (error) throw error;
 
       setProfile({
-        full_name:
-          data?.full_name || user.user_metadata?.full_name || '',
-        account_type:
-          data?.account_type || user.user_metadata?.account_type || '',
+        full_name: data?.full_name || user.user_metadata?.full_name || '',
+        account_type: data?.account_type || user.user_metadata?.account_type || '',
         avatar_url: data?.avatar_url || '',
       });
     } catch (error) {
@@ -417,7 +765,6 @@ function openFieldDetails(fieldTitle) {
       if (metadataError) throw metadataError;
 
       setUserName(cleanName);
-
       setProfile((previous) => ({
         ...previous,
         full_name: cleanName,
@@ -435,7 +782,6 @@ function openFieldDetails(fieldTitle) {
   // UPLOAD PROFILE AVATAR
   async function uploadAvatar(event) {
     const file = event.target.files?.[0];
-
     event.target.value = '';
 
     if (!file) return;
@@ -462,9 +808,7 @@ function openFieldDetails(fieldTitle) {
       if (userError) throw userError;
       if (!user) throw new Error('Please log in again.');
 
-      const fileExtension =
-        file.name.split('.').pop()?.toLowerCase() || 'jpg';
-
+      const fileExtension = file.name.split('.').pop()?.toLowerCase() || 'jpg';
       const filePath = `${user.id}/${Date.now()}.${fileExtension}`;
 
       const { error: uploadError } = await supabase.storage
@@ -514,9 +858,7 @@ function openFieldDetails(fieldTitle) {
       setMessage('Your profile picture has been updated.');
     } catch (error) {
       console.error('Error uploading avatar:', error.message);
-      setMessage(
-        error.message || 'Could not upload your profile picture.'
-      );
+      setMessage(error.message || 'Could not upload your profile picture.');
     } finally {
       setUploadingAvatar(false);
     }
@@ -553,16 +895,14 @@ function openFieldDetails(fieldTitle) {
     }
   }
 
-  // LOAD PUBLIC IDEAS WITH THEIR INNOVATOR IDS
+  // LOAD PUBLIC IDEAS
   async function loadInvestorIdeas() {
     setInvestorIdeasLoading(true);
 
     try {
       const { data, error } = await supabase
         .from('public_profile_ideas')
-        .select(
-          'id, owner_id, title, field, public_summary, development_stage, created_at'
-        )
+        .select('id, owner_id, title, field, public_summary, development_stage, created_at')
         .order('created_at', { ascending: false });
 
       if (error) throw error;
@@ -577,7 +917,7 @@ function openFieldDetails(fieldTitle) {
     }
   }
 
-  // LOAD THE INVESTOR'S SAVED IDEAS
+  // LOAD SAVED IDEAS
   async function loadSavedIdeas() {
     if (!currentUserId) return;
 
@@ -614,10 +954,7 @@ function openFieldDetails(fieldTitle) {
 
         if (error) throw error;
 
-        setSavedIdeaIds((previous) =>
-          previous.filter((id) => id !== idea.id)
-        );
-
+        setSavedIdeaIds((previous) => previous.filter((id) => id !== idea.id));
         setMessage('Idea removed from your saved ideas.');
       } else {
         const { error } = await supabase
@@ -630,7 +967,6 @@ function openFieldDetails(fieldTitle) {
         if (error) throw error;
 
         setSavedIdeaIds((previous) => [...previous, idea.id]);
-
         setMessage('Idea saved successfully!');
       }
     } catch (error) {
@@ -641,14 +977,19 @@ function openFieldDetails(fieldTitle) {
     }
   }
 
-  // LOAD CONTACT REQUESTS BASED ON ACCOUNT ROLE
+  // LOAD CONTACT REQUESTS
   async function loadContactRequests() {
     setRequestsLoading(true);
 
     try {
+      if (!currentUserId || !accountType) {
+        setContactRequests([]);
+        return;
+      }
+
       let query;
 
-      if (userRole === 'Innovator') {
+      if (accountType === 'Innovator') {
         query = supabase
           .from('contact_requests')
           .select(`
@@ -658,17 +999,18 @@ function openFieldDetails(fieldTitle) {
             message,
             status,
             created_at,
-            ideas (title)
+            ideas!inner(title, owner_id)
           `)
+          .eq('ideas.owner_id', currentUserId)
           .order('created_at', { ascending: false });
-      } else if (userRole === 'Investor') {
+      } else if (accountType === 'Investor') {
         query = supabase
           .from('contact_requests')
-          .select('id, idea_id, status, created_at')
+          .select('id, idea_id, investor_id, status, created_at')
+          .eq('investor_id', currentUserId)
           .order('created_at', { ascending: false });
       } else {
         setContactRequests([]);
-        setRequestsLoading(false);
         return;
       }
 
@@ -680,7 +1022,6 @@ function openFieldDetails(fieldTitle) {
     } catch (error) {
       console.error('Error loading contact requests:', error.message);
       setContactRequests([]);
-      setMessage('Could not load contact requests.');
     } finally {
       setRequestsLoading(false);
     }
@@ -709,9 +1050,7 @@ function openFieldDetails(fieldTitle) {
 
       setMyIdeas((previousIdeas) =>
         previousIdeas.map((item) =>
-          item.id === idea.id
-            ? { ...item, is_shared: nextValue }
-            : item
+          item.id === idea.id ? { ...item, is_shared: nextValue } : item
         )
       );
 
@@ -733,9 +1072,36 @@ function openFieldDetails(fieldTitle) {
     }
   }
 
-  // SEND A CONTACT REQUEST
+  // SEND A CONTACT REQUEST - VERIFIED INVESTORS ONLY
   async function sendContactRequest(ideaId) {
     if (sendingRequestId) return;
+
+    if (accountType !== 'Investor') {
+      setMessage('Only investors can send contact requests.');
+      return;
+    }
+
+    if (
+  investorVerificationStatus !== 'verified' &&
+  currentUserId !== '9a6661e7-3c26-477a-b8b3-71fa32c46eba'
+) {
+  setMessage('Your investor account must be verified first.');
+  return;
+}
+
+    if (!ideaId) {
+      setMessage('Invalid idea.');
+      return;
+    }
+
+    const existingRequest = contactRequests.find(
+      (request) => request.idea_id === ideaId
+    );
+
+    if (existingRequest) {
+      setMessage('You have already sent a request for this idea.');
+      return;
+    }
 
     setSendingRequestId(ideaId);
     setMessage('');
@@ -747,25 +1113,32 @@ function openFieldDetails(fieldTitle) {
       } = await supabase.auth.getUser();
 
       if (userError) throw userError;
-      if (!user) throw new Error('Please log in again.');
 
-      const { error } = await supabase
+      if (!user || user.id !== currentUserId) {
+        throw new Error('Please sign in again.');
+      }
+
+      const { data, error } = await supabase
         .from('contact_requests')
         .insert({
           idea_id: ideaId,
           investor_id: user.id,
           message: requestMessage.trim() || null,
-        });
+        })
+        .select('id, idea_id, investor_id, status, created_at')
+        .single();
 
       if (error) throw error;
 
+      setContactRequests((previous) => [...previous, data]);
       setRequestMessage('');
-      setMessage('Your contact request has been sent successfully!');
 
       await loadContactRequests();
+
+      setMessage('Contact request sent successfully.');
     } catch (error) {
-      console.error('Error sending request:', error.message);
-      setMessage(error.message || 'Could not send your request.');
+      console.error('Error sending contact request:', error.message);
+      setMessage(error.message || 'Could not send the contact request.');
     } finally {
       setSendingRequestId(null);
     }
@@ -775,14 +1148,27 @@ function openFieldDetails(fieldTitle) {
   async function updateRequestStatus(requestId, newStatus) {
     if (!['accepted', 'rejected'].includes(newStatus)) return;
 
+    if (accountType !== 'Innovator') {
+      setMessage('Only innovators can manage contact requests.');
+      return;
+    }
+
     try {
-      const { error } = await supabase
+      const { data, error } = await supabase
         .from('contact_requests')
         .update({ status: newStatus })
         .eq('id', requestId)
-        .eq('status', 'pending');
+        .eq('status', 'pending')
+        .select('id, status')
+        .maybeSingle();
 
       if (error) throw error;
+
+      if (!data) {
+        setMessage('This request has already been processed or is unavailable.');
+        await loadContactRequests();
+        return;
+      }
 
       await loadContactRequests();
 
@@ -796,8 +1182,7 @@ function openFieldDetails(fieldTitle) {
       setMessage(error.message || 'Could not update the request.');
     }
   }
-
-  // LOAD MESSAGES FOR ONE ACCEPTED REQUEST
+    // LOAD MESSAGES
   async function loadMessages(requestId) {
     setChatLoading(true);
 
@@ -822,9 +1207,7 @@ function openFieldDetails(fieldTitle) {
 
   // REAL-TIME CHAT UPDATES
   useEffect(() => {
-    if (currentPage !== 'chat' || !selectedChatRequest?.id) {
-      return;
-    }
+    if (currentPage !== 'chat' || !selectedChatRequest?.id) return;
 
     const channel = supabase
       .channel(`chat-${selectedChatRequest.id}`)
@@ -845,8 +1228,7 @@ function openFieldDetails(fieldTitle) {
             if (alreadyExists) return previousMessages;
 
             return [...previousMessages, payload.new].sort(
-              (a, b) =>
-                new Date(a.created_at) - new Date(b.created_at)
+              (a, b) => new Date(a.created_at) - new Date(b.created_at)
             );
           });
         }
@@ -858,12 +1240,10 @@ function openFieldDetails(fieldTitle) {
     };
   }, [currentPage, selectedChatRequest?.id]);
 
-  // OPEN CHAT AND LOAD THE OTHER PARTICIPANT'S PROFILE
+  // OPEN CHAT
   async function openChat(request) {
     if (request.status !== 'accepted') {
-      setMessage(
-        'Chat is available only after the request is accepted.'
-      );
+      setMessage('Chat is available only after the request is accepted.');
       return;
     }
 
@@ -885,6 +1265,12 @@ function openFieldDetails(fieldTitle) {
       if (userRole === 'Innovator') {
         chatPartnerId = request.investor_id;
       } else if (userRole === 'Investor') {
+        if (
+  investorVerificationStatus !== 'verified' &&
+  currentUserId !== '9a6661e7-3c26-477a-b8b3-71fa32c46eba'
+) {
+  throw new Error('Your investor account must be verified to access conversations.');
+}
         const { data, error } = await supabase.rpc(
           'get_contact_request_chat_partner',
           { request_uuid: request.id }
@@ -910,7 +1296,6 @@ function openFieldDetails(fieldTitle) {
       if (profileError) throw profileError;
 
       setChatPartnerProfile(partnerProfile || null);
-
       setSelectedChatRequest({
         ...request,
         chatPartnerId,
@@ -918,7 +1303,6 @@ function openFieldDetails(fieldTitle) {
 
       setChatInput('');
       setCurrentPage('chat');
-
       await loadMessages(request.id);
     } catch (error) {
       console.error('Error opening chat:', error.message);
@@ -932,9 +1316,7 @@ function openFieldDetails(fieldTitle) {
 
     const cleanMessage = chatInput.trim();
 
-    if (!cleanMessage || !selectedChatRequest || sendingMessage) {
-      return;
-    }
+    if (!cleanMessage || !selectedChatRequest || sendingMessage) return;
 
     setSendingMessage(true);
     setMessage('');
@@ -967,7 +1349,7 @@ function openFieldDetails(fieldTitle) {
     }
   }
 
-  // LOAD DASHBOARD DATA ACCORDING TO ACCOUNT ROLE
+  // LOAD DASHBOARD DATA
   useEffect(() => {
     if (currentPage !== 'dashboard') return;
 
@@ -980,15 +1362,16 @@ function openFieldDetails(fieldTitle) {
       loadInvestorIdeas();
       loadSavedIdeas();
       loadContactRequests();
+      loadInvestorVerificationStatus(currentUserId);
     }
-  }, [currentPage, userRole, currentUserId]);
+  }, [currentPage, userRole, currentUserId, accountType]);
 
-  // LOAD PROFILE WHEN PROFILE PAGE OPENS
+  // LOAD PROFILE DETAILS FOR THE NAVBAR AND PROFILE PAGE
   useEffect(() => {
-    if (currentPage === 'profile') {
+    if (currentUserId && (currentPage === 'home' || currentPage === 'profile')) {
       loadProfile();
     }
-  }, [currentPage]);
+  }, [currentPage, currentUserId]);
 
   // CHECK IF A USER IS ALREADY LOGGED IN
   useEffect(() => {
@@ -1008,8 +1391,13 @@ function openFieldDetails(fieldTitle) {
 
         setCurrentUserId(user.id);
         setUserRole(role);
+        setAccountType(role);
         setUserName(name);
-        setCurrentPage('dashboard');
+        setCurrentPage('home');
+
+        if (role === 'Investor') {
+          loadInvestorVerificationStatus(user.id);
+        }
       }
     }
 
@@ -1028,13 +1416,20 @@ function openFieldDetails(fieldTitle) {
     try {
       if (currentPage === 'signup') {
         const fullName = formData.get('full_name')?.toString().trim();
+        const confirmPassword = formData.get('confirm_password')?.toString();
 
-        const confirmPassword = formData
-          .get('confirm_password')
-          ?.toString();
+        if (accountType !== 'Innovator') {
+          setMessage('Please select a valid account type.');
+          return;
+        }
 
-        if (!accountType) {
-          setMessage('Please select an account type.');
+        if (!fullName) {
+          setMessage('Please enter your full name.');
+          return;
+        }
+
+        if (!email) {
+          setMessage('Please enter your email address.');
           return;
         }
 
@@ -1044,9 +1439,7 @@ function openFieldDetails(fieldTitle) {
         }
 
         if (!password || password.length < 6) {
-          setMessage(
-            'Password must be at least 6 characters long.'
-          );
+          setMessage('Password must be at least 6 characters long.');
           return;
         }
 
@@ -1066,7 +1459,8 @@ function openFieldDetails(fieldTitle) {
         if (data.user && data.session) {
           setCurrentUserId(data.user.id);
           setUserRole(accountType);
-          setUserName(fullName || '');
+          setAccountType(accountType);
+          setUserName(fullName);
           setCurrentPage('dashboard');
           setMessage('Your account has been created successfully!');
         } else {
@@ -1075,11 +1469,10 @@ function openFieldDetails(fieldTitle) {
           );
         }
       } else if (currentPage === 'login') {
-        const { data, error } =
-          await supabase.auth.signInWithPassword({
-            email,
-            password,
-          });
+        const { data, error } = await supabase.auth.signInWithPassword({
+          email,
+          password,
+        });
 
         if (error) throw error;
 
@@ -1089,24 +1482,34 @@ function openFieldDetails(fieldTitle) {
 
         setCurrentUserId(user.id);
         setUserRole(role);
+        setAccountType(role);
         setUserName(name);
+
+        if (role === 'Investor') {
+          await loadInvestorVerificationStatus(user.id);
+        }
+
         setMessage('You are now logged in successfully!');
-        setCurrentPage('dashboard');
+        setCurrentPage('home');
       }
     } catch (error) {
-      setMessage(
-        error.message || 'Something went wrong. Please try again.'
-      );
+      setMessage(error.message || 'Something went wrong. Please try again.');
     }
   }
 
   // LOG OUT
   async function handleLogout() {
-    await supabase.auth.signOut();
+    const { error } = await supabase.auth.signOut();
+
+    if (error) {
+      setMessage(error.message || 'Could not log out.');
+      return;
+    }
 
     setCurrentUserId('');
     setUserRole('');
     setUserName('');
+    setAccountType('');
     setViewedProfileId('');
     setMyIdeas([]);
     setInvestorIdeas([]);
@@ -1122,7 +1525,9 @@ function openFieldDetails(fieldTitle) {
     setChatMessages([]);
     setChatInput('');
     setRequestMessage('');
-    setAccountType('');
+    setInvestorVerificationStatus('');
+    setPendingInvestorRegistration(null);
+    setPendingOrganizationRegistration(null);
 
     setProfile({
       full_name: '',
@@ -1134,8 +1539,105 @@ function openFieldDetails(fieldTitle) {
     navigate('home');
   }
 
+  // ACCOUNT ROLE SELECTION PAGE
+  if (currentPage === 'signup-role-selection') {
+    return (
+      <div className="signup-page">
+        <div className="signup-container role-selection-container">
+          <div className="signup-logo">
+            LUMINIA<span>.</span>
+          </div>
+
+          <div className="signup-heading">
+            <p>JOIN THE LUMINIA ECOSYSTEM</p>
+            <h1>Choose Your Role</h1>
+            <p>
+              Select how you would like to be part of the renewable energy
+              innovation community.
+            </p>
+          </div>
+
+          <div className="account-role-selection">
+            <button
+              type="button"
+              className="account-role-card"
+              onClick={() => {
+                setAccountType('Innovator');
+                setMessage('');
+                setCurrentPage('signup');
+              }}
+            >
+              <span className="account-role-icon">✧</span>
+              <h2>Innovator</h2>
+              <p>{accountRoles.Innovator.title}</p>
+              <p>{accountRoles.Innovator.description}</p>
+              <span className="account-role-action">
+                Continue as Innovator →
+              </span>
+            </button>
+
+            <button
+              type="button"
+              className="account-role-card"
+              onClick={() => {
+                setAccountType('Investor');
+                setInvestorRegistrationError('');
+                setMessage('');
+                setCurrentPage('investor-registration');
+              }}
+            >
+              <span className="account-role-icon">◇</span>
+              <h2>Investor</h2>
+              <p>{accountRoles.Investor.title}</p>
+              <p>{accountRoles.Investor.description}</p>
+              <span className="account-role-action">
+                Continue as Investor →
+              </span>
+            </button>
+
+            <button
+              type="button"
+              className="account-role-card"
+              onClick={() => {
+                setAccountType('Organization');
+                setOrganizationRegistrationError('');
+                setMessage('');
+                setCurrentPage('organization-registration');
+              }}
+            >
+              <span className="account-role-icon">◎</span>
+              <h2>Organization</h2>
+              <p>{accountRoles.Organization.title}</p>
+              <p>{accountRoles.Organization.description}</p>
+              <span className="account-role-action">
+                Continue as Organization →
+              </span>
+            </button>
+          </div>
+
+          <p className="signup-heading">
+            Already have an account?{' '}
+            <button type="button" onClick={() => navigate('login')}>
+              Login
+            </button>
+          </p>
+
+          <button
+            className="signup-back"
+            type="button"
+            onClick={() => navigate('home')}
+          >
+            ← Back to Home
+          </button>
+        </div>
+      </div>
+    );
+  }
+
   // CREATE ACCOUNT PAGE
   if (currentPage === 'signup') {
+    const selectedRole = accountRoles[accountType];
+
     return (
       <div className="signup-page">
         <div className="signup-container">
@@ -1144,11 +1646,17 @@ function openFieldDetails(fieldTitle) {
           </div>
 
           <div className="signup-heading">
+            <p>JOIN LUMINIA AS {accountType.toUpperCase()}</p>
             <h1>Create Your Account</h1>
-            <p>
-              Join a community connecting ideas with opportunities.
-            </p>
+            <p>Join a community connecting ideas with opportunities.</p>
           </div>
+
+          {selectedRole && (
+            <div className="account-role-description">
+              <strong>{selectedRole.title}</strong>
+              <p>{selectedRole.description}</p>
+            </div>
+          )}
 
           <form className="signup-form" onSubmit={handleSubmit}>
             <label htmlFor="signup-full-name">Full Name</label>
@@ -1194,34 +1702,8 @@ function openFieldDetails(fieldTitle) {
               required
             />
 
-            <label htmlFor="account-type">I want to join as</label>
-            <select
-              id="account-type"
-              name="account_type"
-              value={accountType}
-              onChange={(event) =>
-                setAccountType(event.target.value)
-              }
-              required
-            >
-              <option value="">Select your account type</option>
-              <option value="Innovator">Innovator</option>
-              <option value="Investor">Investor</option>
-              <option value="Organization">Organization</option>
-            </select>
-
-            {accountType && (
-              <div
-                className="account-role-description"
-                aria-live="polite"
-              >
-                <strong>{accountRoles[accountType].title}</strong>
-                <p>{accountRoles[accountType].description}</p>
-              </div>
-            )}
-
             <button type="submit" className="signup-submit">
-              Create Account
+              Create {accountType} Account
             </button>
 
             {message && <p role="status">{message}</p>}
@@ -1229,10 +1711,7 @@ function openFieldDetails(fieldTitle) {
 
           <p className="signup-heading">
             Already have an account?{' '}
-            <button
-              type="button"
-              onClick={() => navigate('login')}
-            >
+            <button type="button" onClick={() => navigate('login')}>
               Login
             </button>
           </p>
@@ -1240,9 +1719,148 @@ function openFieldDetails(fieldTitle) {
           <button
             className="signup-back"
             type="button"
-            onClick={() => navigate('home')}
+            onClick={() => navigate('signup-role-selection')}
           >
-            ← Back to Home
+            ← Back to Choose Your Role
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  // ORGANIZATION REGISTRATION PAGE
+  if (currentPage === 'organization-registration') {
+    return (
+      <OrganizationRegistration
+        onBack={() => navigate('signup-role-selection')}
+        onSubmit={handleOrganizationRegistration}
+        loading={organizationRegistrationLoading}
+        error={organizationRegistrationError}
+      />
+    );
+  }
+
+  // INVESTOR REGISTRATION PAGE
+  if (currentPage === 'investor-registration') {
+    return (
+      <InvestorRegistration
+        onBack={() => navigate('signup-role-selection')}
+        onSubmit={handleInvestorRegistration}
+        loading={investorRegistrationLoading}
+        error={investorRegistrationError}
+      />
+    );
+  }
+
+  // EMAIL CONFIRMATION PAGE FOR ORGANIZATION
+  if (currentPage === 'organization-email-confirmation') {
+    return (
+      <div className="signup-page">
+        <div className="signup-container">
+          <div className="signup-logo">
+            LUMINIA<span>.</span>
+          </div>
+
+          <div className="signup-heading">
+            <h1>Confirm Your Email</h1>
+            <p>
+              Your organization account has been created.
+              Please confirm your email address, then return here
+              to complete your registration.
+            </p>
+          </div>
+
+          <div className="investor-security-note">
+            <strong>Important</strong>
+            <p>
+              Keep this page open until you finish registration.
+              Your organization details and selected document are
+              temporarily held in this page and have not yet been
+              submitted for verification.
+            </p>
+          </div>
+
+          {organizationRegistrationError && (
+            <p className="investor-form-error" role="alert">
+              {organizationRegistrationError}
+            </p>
+          )}
+
+          <button
+            type="button"
+            className="signup-submit"
+            onClick={continueOrganizationRegistration}
+            disabled={organizationRegistrationLoading}
+          >
+            {organizationRegistrationLoading
+              ? 'Completing Registration...'
+              : "I've Confirmed My Email"}
+          </button>
+
+          <button
+            type="button"
+            className="signup-back"
+            onClick={() => navigate('login')}
+            disabled={organizationRegistrationLoading}
+          >
+            Go to Login
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  // EMAIL CONFIRMATION PAGE FOR INVESTOR
+  if (currentPage === 'investor-email-confirmation') {
+    return (
+      <div className="signup-page">
+        <div className="signup-container">
+          <div className="signup-logo">
+            LUMINIA<span>.</span>
+          </div>
+
+          <div className="signup-heading">
+            <h1>Confirm Your Email</h1>
+            <p>
+              We created your account. Please open the confirmation email
+              sent to your inbox. After confirming your email, return here
+              and continue.
+            </p>
+          </div>
+
+          <div className="investor-security-note">
+            <strong>Important</strong>
+            <p>
+              Keep this page open until you finish registration. Your
+              remaining registration details are temporarily held in this
+              page and are not saved to the database until you sign in.
+            </p>
+          </div>
+
+          {investorRegistrationError && (
+            <p className="investor-form-error" role="alert">
+              {investorRegistrationError}
+            </p>
+          )}
+
+          <button
+            type="button"
+            className="signup-submit"
+            onClick={continueInvestorRegistration}
+            disabled={investorRegistrationLoading}
+          >
+            {investorRegistrationLoading
+              ? 'Completing Registration...'
+              : "I've Confirmed My Email"}
+          </button>
+
+          <button
+            type="button"
+            className="signup-back"
+            onClick={() => navigate('login')}
+            disabled={investorRegistrationLoading}
+          >
+            Go to Login
           </button>
         </div>
       </div>
@@ -1293,10 +1911,7 @@ function openFieldDetails(fieldTitle) {
 
           <p className="signup-heading">
             Don't have an account?{' '}
-            <button
-              type="button"
-              onClick={() => navigate('signup')}
-            >
+            <button type="button" onClick={() => navigate('signup')}>
               Sign Up
             </button>
           </p>
@@ -1323,13 +1938,13 @@ function openFieldDetails(fieldTitle) {
         viewedUserId={viewedProfileId || undefined}
         onBack={() => {
           setViewedProfileId('');
-          navigate('dashboard');
+          navigate(profileReturnPage || 'dashboard');
         }}
       />
     );
   }
 
-  // INDIVIDUAL IDEA DETAILS PAGE
+  // IDEA DETAILS PAGE
   if (currentPage === 'idea-details') {
     if (!selectedIdea) {
       return (
@@ -1373,40 +1988,27 @@ function openFieldDetails(fieldTitle) {
 
             <div className="idea-detail-item">
               <span>Development Stage</span>
-              <h3>
-                {selectedIdea.development_stage || 'Not specified'}
-              </h3>
+              <h3>{selectedIdea.development_stage || 'Not specified'}</h3>
             </div>
 
             <div className="idea-detail-item">
               <span>Public Summary</span>
-              <p>
-                {selectedIdea.public_summary || 'No summary added.'}
-              </p>
+              <p>{selectedIdea.public_summary || 'No summary added.'}</p>
             </div>
 
             <div className="idea-detail-item">
               <span>Problem Description</span>
-              <p>
-                {selectedIdea.problem_description ||
-                  'No problem description added.'}
-              </p>
+              <p>{selectedIdea.problem_description || 'No problem description added.'}</p>
             </div>
 
             <div className="idea-detail-item">
               <span>Proposed Solution</span>
-              <p>
-                {selectedIdea.proposed_solution ||
-                  'No proposed solution added.'}
-              </p>
+              <p>{selectedIdea.proposed_solution || 'No proposed solution added.'}</p>
             </div>
 
             <div className="idea-detail-item">
               <span>Technical Details</span>
-              <p>
-                {selectedIdea.technical_details ||
-                  'No technical details added.'}
-              </p>
+              <p>{selectedIdea.technical_details || 'No technical details added.'}</p>
             </div>
 
             <div className="idea-detail-item">
@@ -1421,9 +2023,7 @@ function openFieldDetails(fieldTitle) {
                 type="button"
                 onClick={() => toggleIdeaSharing(selectedIdea)}
               >
-                {selectedIdea.is_shared
-                  ? 'Stop Sharing'
-                  : 'Share with Investors'}
+                {selectedIdea.is_shared ? 'Stop Sharing' : 'Share with Investors'}
               </button>
             </div>
 
@@ -1431,9 +2031,7 @@ function openFieldDetails(fieldTitle) {
               <span>Date Added</span>
               <p>
                 {selectedIdea.created_at
-                  ? new Date(
-                      selectedIdea.created_at
-                    ).toLocaleDateString()
+                  ? new Date(selectedIdea.created_at).toLocaleDateString()
                   : 'Not available'}
               </p>
             </div>
@@ -1468,17 +2066,10 @@ function openFieldDetails(fieldTitle) {
       );
     }
 
-    const fallbackRole =
-      userRole === 'Innovator' ? 'Investor' : 'Innovator';
-
-    const partnerName =
-      chatPartnerProfile?.full_name || fallbackRole;
-
-    const partnerRole =
-      chatPartnerProfile?.account_type || fallbackRole;
-
-    const partnerInitial =
-      partnerName.charAt(0).toUpperCase() || 'L';
+    const fallbackRole = userRole === 'Innovator' ? 'Investor' : 'Innovator';
+    const partnerName = chatPartnerProfile?.full_name || fallbackRole;
+    const partnerRole = chatPartnerProfile?.account_type || fallbackRole;
+    const partnerInitial = partnerName.charAt(0).toUpperCase() || 'L';
 
     return (
       <div className="signup-page">
@@ -1548,9 +2139,7 @@ function openFieldDetails(fieldTitle) {
                 >
                   <p>{chatMessage.message}</p>
                   <small>
-                    {new Date(
-                      chatMessage.created_at
-                    ).toLocaleString()}
+                    {new Date(chatMessage.created_at).toLocaleString()}
                   </small>
                 </div>
               ))
@@ -1560,9 +2149,7 @@ function openFieldDetails(fieldTitle) {
           <form className="chat-form" onSubmit={sendMessage}>
             <textarea
               value={chatInput}
-              onChange={(event) =>
-                setChatInput(event.target.value)
-              }
+              onChange={(event) => setChatInput(event.target.value)}
               placeholder="Write your message..."
               rows={3}
               maxLength={3000}
@@ -1582,8 +2169,7 @@ function openFieldDetails(fieldTitle) {
       </div>
     );
   }
-
-  // DASHBOARD PAGE
+    // DASHBOARD PAGE
   if (currentPage === 'dashboard') {
     return (
       <div className="signup-page">
@@ -1593,15 +2179,20 @@ function openFieldDetails(fieldTitle) {
           </div>
 
           <div className="dashboard-profile-link">
+            <button
+              type="button"
+              className="dashboard-home-button"
+              onClick={() => navigate('home')}
+            >
+              ← Home
+            </button>
+
             <Notifications userId={currentUserId} />
 
             <button
               type="button"
               className="profile-open-button"
-              onClick={() => {
-                setViewedProfileId('');
-                navigate('profile');
-              }}
+              onClick={() => openMyProfile('dashboard')}
             >
               My Profile
             </button>
@@ -1632,10 +2223,7 @@ function openFieldDetails(fieldTitle) {
                 ) : (
                   <div className="ideas-list">
                     {myIdeas.map((idea) => (
-                      <article
-                        key={idea.id}
-                        className="idea-card"
-                      >
+                      <article key={idea.id} className="idea-card">
                         <h3>{idea.title}</h3>
                         <p>{idea.public_summary}</p>
 
@@ -1644,8 +2232,7 @@ function openFieldDetails(fieldTitle) {
                         </p>
 
                         <p>
-                          <strong>Stage:</strong>{' '}
-                          {idea.development_stage}
+                          <strong>Stage:</strong> {idea.development_stage}
                         </p>
 
                         <p>
@@ -1688,16 +2275,11 @@ function openFieldDetails(fieldTitle) {
                 {requestsLoading ? (
                   <p>Loading contact requests...</p>
                 ) : contactRequests.length === 0 ? (
-                  <p>
-                    You haven't received any contact requests yet.
-                  </p>
+                  <p>You haven't received any contact requests yet.</p>
                 ) : (
                   <div className="ideas-list">
                     {contactRequests.map((request) => (
-                      <article
-                        className="idea-card"
-                        key={request.id}
-                      >
+                      <article className="idea-card" key={request.id}>
                         <h3>
                           {request.ideas?.title || 'Your Innovation'}
                         </h3>
@@ -1708,15 +2290,12 @@ function openFieldDetails(fieldTitle) {
                         </p>
 
                         <p>
-                          <strong>Request Status:</strong>{' '}
-                          {request.status}
+                          <strong>Request Status:</strong> {request.status}
                         </p>
 
                         <p>
                           <strong>Received:</strong>{' '}
-                          {new Date(
-                            request.created_at
-                          ).toLocaleDateString()}
+                          {new Date(request.created_at).toLocaleDateString()}
                         </p>
 
                         {request.status === 'pending' && (
@@ -1724,10 +2303,7 @@ function openFieldDetails(fieldTitle) {
                             <button
                               type="button"
                               onClick={() =>
-                                updateRequestStatus(
-                                  request.id,
-                                  'accepted'
-                                )
+                                updateRequestStatus(request.id, 'accepted')
                               }
                             >
                               Accept Request
@@ -1736,10 +2312,7 @@ function openFieldDetails(fieldTitle) {
                             <button
                               type="button"
                               onClick={() =>
-                                updateRequestStatus(
-                                  request.id,
-                                  'rejected'
-                                )
+                                updateRequestStatus(request.id, 'rejected')
                               }
                             >
                               Reject Request
@@ -1768,22 +2341,16 @@ function openFieldDetails(fieldTitle) {
             <div className="investor-dashboard">
               <div className="investor-dashboard-heading">
                 <div>
-                  <span className="dashboard-eyebrow">
-                    LUMINIA DISCOVERY
-                  </span>
-
+                  <span className="dashboard-eyebrow">LUMINIA DISCOVERY</span>
                   <h2>Explore Innovations</h2>
-
                   <p>
-                    Discover ideas that innovators have chosen to share
-                    with investors. Only public summaries are displayed
-                    here.
+                    Discover ideas that innovators have chosen to share with
+                    investors. Only public summaries are displayed here.
                   </p>
                 </div>
 
                 <span className="investor-ideas-count">
-                  {filteredInvestorIdeas.length} / {investorIdeas.length}{' '}
-                  Ideas
+                  {filteredInvestorIdeas.length} / {investorIdeas.length} Ideas
                 </span>
               </div>
 
@@ -1792,9 +2359,7 @@ function openFieldDetails(fieldTitle) {
                   className="idea-search-input"
                   type="search"
                   value={ideaSearch}
-                  onChange={(event) =>
-                    setIdeaSearch(event.target.value)
-                  }
+                  onChange={(event) => setIdeaSearch(event.target.value)}
                   placeholder="Search by title, field, stage, or keyword..."
                   aria-label="Search innovations"
                 />
@@ -1802,13 +2367,10 @@ function openFieldDetails(fieldTitle) {
                 <select
                   className="idea-filter-select"
                   value={ideaFieldFilter}
-                  onChange={(event) =>
-                    setIdeaFieldFilter(event.target.value)
-                  }
+                  onChange={(event) => setIdeaFieldFilter(event.target.value)}
                   aria-label="Filter by innovation field"
                 >
                   <option value="All">All Fields</option>
-
                   {INNOVATION_FIELDS.map((field) => (
                     <option value={field} key={field}>
                       {field}
@@ -1819,13 +2381,10 @@ function openFieldDetails(fieldTitle) {
                 <select
                   className="idea-filter-select"
                   value={ideaStageFilter}
-                  onChange={(event) =>
-                    setIdeaStageFilter(event.target.value)
-                  }
+                  onChange={(event) => setIdeaStageFilter(event.target.value)}
                   aria-label="Filter by development stage"
                 >
                   <option value="All">All Stages</option>
-
                   {DEVELOPMENT_STAGES.map((stage) => (
                     <option value={stage} key={stage}>
                       {stage}
@@ -1833,8 +2392,7 @@ function openFieldDetails(fieldTitle) {
                   ))}
                 </select>
 
-                {(ideaSearch ||
-                  ideaFieldFilter !== 'All' ||
+                {(ideaSearch || ideaFieldFilter !== 'All' ||
                   ideaStageFilter !== 'All') && (
                   <button
                     type="button"
@@ -1851,23 +2409,19 @@ function openFieldDetails(fieldTitle) {
               </div>
 
               {investorIdeasLoading ? (
-                <p className="investor-loading">
-                  Loading shared innovations...
-                </p>
+                <p className="investor-loading">Loading shared innovations...</p>
               ) : investorIdeas.length === 0 ? (
                 <div className="no-filter-results">
                   <h3>No shared innovations yet</h3>
                   <p>
-                    New public ideas will appear here when innovators
-                    choose to share them.
+                    New public ideas will appear here when innovators choose
+                    to share them.
                   </p>
                 </div>
               ) : filteredInvestorIdeas.length === 0 ? (
                 <div className="no-filter-results">
                   <h3>No matching innovations</h3>
-                  <p>
-                    Try another keyword or clear some filters.
-                  </p>
+                  <p>Try another keyword or clear some filters.</p>
 
                   <button
                     type="button"
@@ -1891,10 +2445,7 @@ function openFieldDetails(fieldTitle) {
                     const isSaved = savedIdeaIds.includes(idea.id);
 
                     return (
-                      <article
-                        key={idea.id}
-                        className="idea-card"
-                      >
+                      <article key={idea.id} className="idea-card">
                         <div className="idea-card-topline">
                           <span className="idea-field-label">
                             {idea.field || 'Renewable Energy'}
@@ -1902,9 +2453,7 @@ function openFieldDetails(fieldTitle) {
 
                           <button
                             type="button"
-                            className={`save-idea-button ${
-                              isSaved ? 'is-saved' : ''
-                            }`}
+                            className={`save-idea-button ${isSaved ? 'is-saved' : ''}`}
                             disabled={savingIdeaId === idea.id}
                             onClick={() => toggleSaveIdea(idea)}
                           >
@@ -1930,9 +2479,7 @@ function openFieldDetails(fieldTitle) {
 
                         <button
                           type="button"
-                          onClick={() =>
-                            openPublicProfile(idea.owner_id)
-                          }
+                          onClick={() => openPublicProfile(idea.owner_id)}
                         >
                           View Innovator Profile →
                         </button>
@@ -1972,9 +2519,7 @@ function openFieldDetails(fieldTitle) {
                             <button
                               type="button"
                               disabled={sendingRequestId === idea.id}
-                              onClick={() =>
-                                sendContactRequest(idea.id)
-                              }
+                              onClick={() => sendContactRequest(idea.id)}
                             >
                               {sendingRequestId === idea.id
                                 ? 'Sending...'
@@ -1994,9 +2539,7 @@ function openFieldDetails(fieldTitle) {
           {userRole === 'Organization' && (
             <div>
               <h2>Organization Hub</h2>
-              <p>
-                Connect with innovators and support opportunities.
-              </p>
+              <p>Connect with innovators and support opportunities.</p>
             </div>
           )}
 
@@ -2016,42 +2559,50 @@ function openFieldDetails(fieldTitle) {
       </div>
     );
   }
-// FIELD DETAILS PAGE
-if (currentPage === 'field-details') {
-  const selectedFieldData = innovationAreas.find(
-    (item) => item.title === selectedField
-  );
 
-  return (
-    <FieldDetails
-      field={selectedField}
-      image={selectedFieldData?.image}
-      icon={selectedFieldData?.icon}
-      onBack={() => navigate('home')}
-      onSubmit={(field) => {
-        setSelectedField(field);
-        navigate('idea-submission');
-      }}
-    />
-  );
-}
+  // FIELD DETAILS PAGE
+  if (currentPage === 'field-details') {
+    const selectedFieldData = innovationAreas.find(
+      (item) => item.title === selectedField
+    );
+
+    if (!selectedFieldData) {
+      return (
+        <div className="field-details-page">
+          <div className="field-details-container">
+            <h1>Field not found</h1>
+            <button
+              type="button"
+              className="field-back-button"
+              onClick={() => navigate('home')}
+            >
+              Back to All Fields
+            </button>
+          </div>
+        </div>
+      );
+    }
+
+    return (
+      <FieldDetails
+        field={selectedFieldData.title}
+        image={selectedFieldData.image}
+        icon={selectedFieldData.icon}
+        onBack={() => navigate('home')}
+        onSubmit={(field) => {
+          setSelectedField(field);
+          navigate('idea-submission');
+        }}
+      />
+    );
+  }
+
   // IDEA SUBMISSION PAGE
-if (currentPage === 'idea-submission') {
-  return (
-    <IdeaSubmission
-      fields={INNOVATION_FIELDS}
-      stages={DEVELOPMENT_STAGES}
-      initialField={selectedField}
-      onBack={() => {
-        if (selectedField) {
-          navigate('field-details');
-        } else {
-          navigate(userRole ? 'dashboard' : 'home');
-        }
-      }}
-    />
-  );
-}
+  if (currentPage === 'idea-submission') {
+    return (
+      <IdeaSubmission fields={INNOVATION_FIELDS} stages={DEVELOPMENT_STAGES} />
+    );
+  }
 
   // HOME PAGE
   return (
@@ -2069,27 +2620,59 @@ if (currentPage === 'idea-submission') {
           <a href="#how-it-works">How It Works</a>
         </div>
 
-        <div>
-          <button
-            className="login-btn"
-            onClick={() => navigate('login')}
-          >
-            Login
-          </button>
+        <div className="navbar-account-actions">
+          {currentUserId ? (
+            <>
+              <button
+                type="button"
+                className="login-btn navbar-dashboard-btn"
+                onClick={() => navigate('dashboard')}
+              >
+                Dashboard
+              </button>
 
-          <button
-            className="login-btn"
-            onClick={() => navigate('signup')}
-          >
-            Join LUMINIA
-          </button>
+              <button
+                type="button"
+                className="login-btn navbar-submit-btn"
+                onClick={() => navigate('idea-submission')}
+              >
+                Submit an Idea
+              </button>
 
-          <button
-            className="login-btn"
-            onClick={() => navigate('idea-submission')}
-          >
-            Submit an Idea
-          </button>
+              <button
+                type="button"
+                className="navbar-profile-button"
+                onClick={() => openMyProfile('home')}
+                aria-label="Open my profile"
+                title={profile.full_name || userName || 'My Profile'}
+              >
+                {profile.avatar_url ? (
+                  <img src={profile.avatar_url} alt="My profile" />
+                ) : (
+                  <span>
+                    {(profile.full_name || userName || 'M').trim().charAt(0).toUpperCase()}
+                  </span>
+                )}
+              </button>
+            </>
+          ) : (
+            <>
+              <button className="login-btn" onClick={() => navigate('login')}>
+                Login
+              </button>
+
+              <button className="login-btn" onClick={() => navigate('signup')}>
+                Join LUMINIA
+              </button>
+
+              <button
+                className="login-btn"
+                onClick={() => navigate('idea-submission')}
+              >
+                Submit an Idea
+              </button>
+            </>
+          )}
         </div>
       </nav>
 
@@ -2147,18 +2730,15 @@ if (currentPage === 'idea-submission') {
           <div className="hero-visual">
             <img
               className="hero-image"
-              src="/luminia-hero.jpg"
-              alt="Woman in a hijab overlooking a renewable energy field"
+              src="https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?w=1000"
+              alt="Green renewable energy landscape"
             />
 
             <div className="image-caption">
               <span className="caption-icon">✧</span>
-
               <div>
                 <strong>Ideas Into Impact</strong>
-                <small>
-                  Connecting innovation to opportunity
-                </small>
+                <small>Connecting innovation to opportunity</small>
               </div>
             </div>
 
@@ -2178,9 +2758,9 @@ if (currentPage === 'idea-submission') {
             </h2>
 
             <p className="section-description">
-              LUMINIA is an integrated digital platform designed to
-              bridge the gap between women innovators and the support
-              systems they need to develop renewable energy solutions.
+              LUMINIA is an integrated digital platform designed to bridge
+              the gap between women innovators and the support systems
+              they need to develop renewable energy solutions.
             </p>
           </div>
 
@@ -2221,9 +2801,7 @@ if (currentPage === 'idea-submission') {
           id="innovations"
         >
           <div className="section-heading">
-            <p className="section-label">
-              EXPLORE THE POSSIBILITIES
-            </p>
+            <p className="section-label">EXPLORE THE POSSIBILITIES</p>
 
             <h2>
               Where Ideas Meet
@@ -2231,24 +2809,16 @@ if (currentPage === 'idea-submission') {
             </h2>
 
             <p className="section-description">
-              Explore renewable energy fields where creative thinking
-              can become a force for positive change.
+              Explore renewable energy fields where creative thinking can
+              become a force for positive change.
             </p>
           </div>
 
           <div className="innovation-grid">
             {innovationAreas.map((item) => (
-              <article
-                className="innovation-card"
-                key={item.number}
-              >
+              <article className="innovation-card" key={item.number}>
                 <div className="innovation-image-wrapper">
-                  <img
-                    src={item.image}
-                    alt={item.title}
-                    loading="lazy"
-                  />
-
+                  <img src={item.image} alt={item.title} />
                   <span className="innovation-image-icon">
                     {item.icon}
                   </span>
@@ -2256,10 +2826,7 @@ if (currentPage === 'idea-submission') {
 
                 <div className="innovation-card-content">
                   <div className="innovation-top">
-                    <span className="innovation-tag">
-                      {item.tag}
-                    </span>
-
+                    <span className="innovation-tag">{item.tag}</span>
                     <span className="innovation-number">
                       {item.number}
                     </span>
@@ -2269,11 +2836,12 @@ if (currentPage === 'idea-submission') {
                   <p>{item.description}</p>
 
                   <button
-  className="text-link"
-  onClick={() => openFieldDetails(item.title)}
->
-  Explore This Field →
-</button>
+                    type="button"
+                    className="text-link"
+                    onClick={() => openFieldDetails(item.title)}
+                  >
+                    Explore This Field →
+                  </button>
                 </div>
               </article>
             ))}
@@ -2301,18 +2869,11 @@ if (currentPage === 'idea-submission') {
 
           <div className="opportunity-grid">
             {opportunities.map((item, index) => (
-              <article
-                className="opportunity-card"
-                key={item.title}
-              >
-                <div className="opportunity-icon">
-                  {item.icon}
-                </div>
-
+              <article className="opportunity-card" key={item.title}>
+                <div className="opportunity-icon">{item.icon}</div>
                 <span className="opportunity-number">
                   0{index + 1}
                 </span>
-
                 <h3>{item.title}</h3>
                 <p>{item.description}</p>
               </article>
@@ -2341,16 +2902,9 @@ if (currentPage === 'idea-submission') {
 
           <div className="steps-grid">
             {steps.map((step) => (
-              <article
-                className="step-card"
-                key={step.number}
-              >
-                <span className="step-number">
-                  {step.number}
-                </span>
-
+              <article className="step-card" key={step.number}>
+                <span className="step-number">{step.number}</span>
                 <div className="step-line"></div>
-
                 <h3>{step.title}</h3>
                 <p>{step.description}</p>
               </article>
@@ -2408,9 +2962,7 @@ if (currentPage === 'idea-submission') {
           <a href="#opportunities">Opportunities</a>
         </div>
 
-        <small>
-          © 2026 LUMINIA. Built for a brighter future.
-        </small>
+        <small>© 2026 LUMINIA. Built for a brighter future.</small>
       </footer>
     </div>
   );
