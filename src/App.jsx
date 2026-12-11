@@ -2728,11 +2728,11 @@ function App() {
           </div>
 
           <div className="hero-visual">
-            <img
-              className="hero-image"
-              src="https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?w=1000"
-              alt="Green renewable energy landscape"
-            />
+           <img
+  className="hero-image"
+  src="/luminia-hero.jpg"
+  alt="Woman in a hijab overlooking a renewable energy field"
+/>
 
             <div className="image-caption">
               <span className="caption-icon">✧</span>
