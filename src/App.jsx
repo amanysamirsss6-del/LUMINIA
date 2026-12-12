@@ -245,6 +245,9 @@ function App() {
   const [requestsLoading, setRequestsLoading] = useState(false);
 
   const [selectedIdea, setSelectedIdea] = useState(null);
+  const [myMatches, setMyMatches] = useState([]);
+  const [matchesLoading, setMatchesLoading] = useState(false);
+  const [respondingMatchId, setRespondingMatchId] = useState(null);
 
   const filteredInvestorIdeas = investorIdeas.filter((idea) => {
     const search = ideaSearch.trim().toLowerCase();
@@ -886,6 +889,7 @@ function App() {
       if (error) throw error;
 
       setMyIdeas(data || []);
+      loadMyMatches();
     } catch (error) {
       console.error('Error loading ideas:', error.message);
       setMyIdeas([]);
@@ -1069,6 +1073,100 @@ function App() {
     } catch (error) {
       console.error('Error updating sharing status:', error.message);
       setMessage(error.message || 'Could not update sharing status.');
+    }
+  }
+
+  // MATCHING: OPT IN, LOAD SUGGESTIONS, ANSWER THEM
+  async function toggleIdeaMatching(idea) {
+    const nextValue = !idea.allow_collaboration_matching;
+
+    try {
+      const {
+        data: { user },
+        error: userError,
+      } = await supabase.auth.getUser();
+
+      if (userError) throw userError;
+      if (!user) throw new Error('Please log in again.');
+
+      const { error } = await supabase
+        .from('ideas')
+        .update({ allow_collaboration_matching: nextValue })
+        .eq('id', idea.id)
+        .eq('owner_id', user.id);
+
+      if (error) throw error;
+
+      setMyIdeas((previousIdeas) =>
+        previousIdeas.map((item) =>
+          item.id === idea.id
+            ? { ...item, allow_collaboration_matching: nextValue }
+            : item
+        )
+      );
+
+      if (nextValue) {
+        setMessage('Looking for ideas similar to this one...');
+
+        const { error: matchError } = await supabase.functions.invoke(
+          'match-ideas-',
+          { body: { idea_id: idea.id } }
+        );
+
+        if (matchError) throw matchError;
+
+        await loadMyMatches();
+        setMessage('Matching is on for this idea.');
+      } else {
+        setMessage('Matching is off for this idea.');
+      }
+    } catch (error) {
+      console.error('Error updating matching:', error.message);
+      setMessage(error.message || 'Could not update matching.');
+    }
+  }
+
+  async function loadMyMatches() {
+    setMatchesLoading(true);
+
+    try {
+      const { data, error } = await supabase.rpc('my_idea_matches');
+
+      if (error) throw error;
+
+      setMyMatches(data || []);
+    } catch (error) {
+      console.error('Error loading matches:', error.message);
+      setMyMatches([]);
+    } finally {
+      setMatchesLoading(false);
+    }
+  }
+
+  async function respondToMatch(matchId, decision) {
+    if (respondingMatchId) return;
+
+    setRespondingMatchId(matchId);
+
+    try {
+      const { error } = await supabase.rpc('respond_to_match', {
+        p_match_id: matchId,
+        p_decision: decision,
+      });
+
+      if (error) throw error;
+
+      await loadMyMatches();
+      setMessage(
+        decision === 'yes'
+          ? 'Thanks. We will tell you if they also said yes.'
+          : 'Noted.'
+      );
+    } catch (error) {
+      console.error('Error answering match:', error.message);
+      setMessage(error.message || 'Could not save your answer.');
+    } finally {
+      setRespondingMatchId(null);
     }
   }
 
@@ -2253,6 +2351,15 @@ function App() {
 
                         <button
                           type="button"
+                          onClick={() => toggleIdeaMatching(idea)}
+                        >
+                          {idea.allow_collaboration_matching
+                            ? 'Stop Matching'
+                            : 'Allow Matching'}
+                        </button>
+
+                        <button
+                          type="button"
                           onClick={() => {
                             setSelectedIdea(idea);
                             navigate('idea-details');
@@ -2260,6 +2367,75 @@ function App() {
                         >
                           View Full Details →
                         </button>
+                      </article>
+                    ))}
+                  </div>
+                )}
+              </section>
+
+              <section className="matches-section">
+                <h2>Possible Matches</h2>
+                <p>
+                  Ideas that look close to yours. Nothing is shared until both of
+                  you say yes.
+                </p>
+
+                {matchesLoading ? (
+                  <p>Loading matches...</p>
+                ) : myMatches.length === 0 ? (
+                  <p>
+                    No matches yet. Turn on matching for an idea to look for
+                    similar ones.
+                  </p>
+                ) : (
+                  <div className="matches-list">
+                    {myMatches.map((match) => (
+                      <article key={match.match_id} className="idea-card">
+                        <h3>{match.other_title}</h3>
+                        <p>{match.other_summary}</p>
+
+                        <p>
+                          <strong>Field:</strong> {match.other_field}
+                        </p>
+
+                        <p>
+                          <strong>Stage:</strong> {match.other_stage}
+                        </p>
+
+                        {match.my_decision === 'pending' ? (
+                          <div
+                            style={{
+                              display: 'flex',
+                              gap: '8px',
+                              flexWrap: 'wrap',
+                            }}
+                          >
+                            <button
+                              type="button"
+                              disabled={respondingMatchId === match.match_id}
+                              onClick={() =>
+                                respondToMatch(match.match_id, 'yes')
+                              }
+                            >
+                              Yes, I am interested
+                            </button>
+
+                            <button
+                              type="button"
+                              disabled={respondingMatchId === match.match_id}
+                              onClick={() => respondToMatch(match.match_id, 'no')}
+                            >
+                              No thanks
+                            </button>
+                          </div>
+                        ) : (
+                          <p>
+                            <strong>Your answer:</strong>{' '}
+                            {match.my_decision === 'yes'
+                              ? 'Interested'
+                              : 'Not interested'}
+                          </p>
+                        )}
                       </article>
                     ))}
                   </div>
